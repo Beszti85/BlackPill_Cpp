@@ -44,12 +44,15 @@ uint8_t PC_ReadDataHandler( uint8_t readId, uint8_t* ptrTxBuffer )
       memcpy(ptrTxBuffer, ADC_Voltage, sizeof(ADC_Voltage));
       retval = 28u;
       break;
-    // Read Humidity BME280
+    // Read Flash ID
     case FLASH_ID:
       memcpy(ptrTxBuffer, &FlashHandler.DetectedFlash, sizeof(FlashHandler.DetectedFlash));
       retval = 1u;
       break;
     default:
+      // Unsupported read id: error code
+      ptrTxBuffer[0u] = 0xFEu;
+      retval = 1u;
       break;
   }
 
