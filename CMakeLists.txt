@@ -49,7 +49,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/Core/Src/pc_data_readwrite.c
     ${CMAKE_SOURCE_DIR}/Core/Src/pc_act_cmd.c
     ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/bme280.c
-    ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/nrf24l01.c
+    ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/nrf24l01_hal.c
+    ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/nrf24l01_app.c
     ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/flash.c
     ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/esp8266_at.c
     ${CMAKE_SOURCE_DIR}/ChipDrivers/Src/mcp4725.c

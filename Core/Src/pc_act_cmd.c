@@ -6,7 +6,7 @@
  */
 
 #include "pc_act_cmd.h"
-#include "nrf24l01.h"
+#include "nrf24l01_hal.h"
 #include "main.h"
 
 extern NRF24L01_Handler_t RFHandler;
