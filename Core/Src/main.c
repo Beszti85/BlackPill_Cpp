@@ -293,6 +293,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   //DS1307_Init(&DS1307_Handle, &DS1307_InitDateTime);
+  FLASH_Identification(&FlashHandler);
   BME280_Detect();
   BME280_StartMeasurement(Oversampling1, Oversampling1, Oversampling1);
   MAX30100_Init();
