@@ -958,7 +958,18 @@ void StartTaskAsync(void *argument)
     else if( (eventFlags & USB_EVENT_FLAG_MASK) == USB_EVENT_FLAG_MASK )
     {
       // Process the incoming data that is not OK
-      (void)PCUART_ProcessRxCmd(UsbCdcRxBuffer, UsbCdcTxBuffer);
+      uint8_t respLen = PCUART_ProcessRxCmd(UsbCdcRxBuffer, UsbCdcTxBuffer);
+      // Send the response back to the PC if there is any response
+      if( respLen > 0u )
+      {
+        // CDC_Transmit_FS returns USBD_BUSY if the previous packet is still in flight
+        uint32_t t0 = osKernelGetTickCount();
+        while( (CDC_Transmit_FS(UsbCdcTxBuffer, respLen) == USBD_BUSY)
+              && ((osKernelGetTickCount() - t0) < 20u) )
+        {
+          osDelay(1);
+        }
+      }
       // clear buffer
       memset(UsbCdcRxBuffer, 0, sizeof(UsbCdcRxBuffer));
       osEventFlagsClear(eventEspReceiveHandle, USB_EVENT_FLAG_MASK);
