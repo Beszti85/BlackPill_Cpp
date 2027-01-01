@@ -130,7 +130,12 @@ DS1307_Handler_t  DS1307_Handle = { .ptrHI2c = &hi2c1, .Address = 0xD0u };
 DS1307_TimeDate_t DS1307_InitDateTime = { .Seconds = 0u, .Minutes = 0x37u, .Hours = 0x09u, .Day = 6u, .Date = 4u, .Month = 3u, .Year = 0x23u };
 DS1307_TimeDate_t DS1307_DateTime;
 
-FLASH_Handler_t FlashHandler;
+FLASH_Handler_t FlashHandler =
+{
+  .ptrHSpi = &hspi1,
+  .portCS  = CS_FLASH_GPIO_Port,
+  .pinCS   = CS_FLASH_Pin
+};
 
 NRF24L01_Handler_t RFHandler =
 {
