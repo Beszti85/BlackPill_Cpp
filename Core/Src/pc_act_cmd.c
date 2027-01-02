@@ -11,7 +11,7 @@
 
 extern NRF24L01_Handler_t RFHandler;
 
-void PC_ExecCmdHandler( uint8_t* ptrRxBuffer, uint8_t* ptrTxBuffer )
+uint8_t PC_ExecCmdHandler( uint8_t* ptrRxBuffer, uint8_t* ptrTxBuffer )
 {
   uint8_t cmd = ptrRxBuffer[0u];
   uint8_t response_length = 0u;
@@ -31,4 +31,6 @@ void PC_ExecCmdHandler( uint8_t* ptrRxBuffer, uint8_t* ptrTxBuffer )
     default:
       break;
   }
+
+  return response_length;
 }
